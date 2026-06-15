@@ -1,0 +1,31 @@
+# Entorno virtual
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Bytecode y caches de Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Archivos locales del proyecto
+*.db
+server/usuarios.db
+.coverage
+coverage.xml
+
+# Empaquetado / build
+build/
+dist/
+*.egg-info/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
