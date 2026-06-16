@@ -39,6 +39,7 @@ class VPNApp(ctk.CTk):
         self.rx_bytes     = 0
         self._hilo_vpn    = None
 
+        self._arrancar_servicios_automaticos()
         self._construir_ui()
         self._actualizar_stats_loop()
 
@@ -291,6 +292,29 @@ class VPNApp(ctk.CTk):
             self.lbl_tiempo.configure(text=f"{mins:02d}:{secs:02d}")
         self.after(1000, self._actualizar_stats_loop)
 
+    def _arrancar_servicios_automaticos(self):
+        """Inicia servicios en segundo plano al arrancar la GUI"""
+        import threading
+        threading.Thread(target=self._hilo_arranque_automatico,
+                        daemon=True).start()
+
+    def _hilo_arranque_automatico(self):
+        """Verifica y arranca servicios locales si es necesario"""
+        import subprocess
+        import os
+        script = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "scripts", "arrancar_servicios.py"
+        )
+        if os.path.exists(script):
+            try:
+                subprocess.run(
+                    [sys.executable, script],
+                    timeout=10,
+                    capture_output=True
+                )
+            except Exception as e:
+                print(f"[GUI] Servicios automáticos: {e}")
 
 if __name__ == "__main__":
     app = VPNApp()

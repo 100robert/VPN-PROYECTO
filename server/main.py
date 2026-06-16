@@ -5,10 +5,10 @@ import struct
 import sys
 import os
 import time
-from core.rekey    import rekey_manager, INTERVALO_REKEY
-from core.protocol import TIPO_REKEY
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from core.rekey    import rekey_manager, INTERVALO_REKEY
+from core.protocol import TIPO_REKEY
 from core.tunnel   import abrir_tun, leer_paquete, escribir_paquete
 from core.crypto   import generar_par_llaves, derivar_llave_compartida, cifrar, descifrar
 from core.protocol import (empaquetar, desempaquetar,
